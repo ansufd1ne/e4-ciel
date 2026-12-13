@@ -1,0 +1,11 @@
+{
+  "name": "E4 CIEL · Révisions",
+  "short_name": "E4 CIEL",
+  "description": "Révise l'E4 du BTS CIEL IR en 5 à 10 minutes par jour.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "lang": "fr",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
