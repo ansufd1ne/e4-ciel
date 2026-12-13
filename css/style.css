@@ -142,3 +142,7 @@ select,input[type=date]{background:var(--panel2);color:var(--txt);border:1px sol
 #confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.fig{margin:14px 0 6px;padding:10px;background:#fff;border-radius:12px;border:1px solid #2b3445;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;max-height:340px}
+.fig figcaption{margin-top:6px;font-size:.78rem;line-height:1.35;color:#5b6678;text-align:center}

@@ -1,14 +1,23 @@
 /* Vérifie la banque de questions : node tests/check.js */
 global.window = global;
 const path = require("path");
-["data-topics", "data-questions", "generators", "engine"].forEach((f) => require(path.join("..", "js", f + ".js")));
+["data-topics", "figures", "data-questions", "generators", "engine"].forEach((f) => require(path.join("..", "js", f + ".js")));
 const E4 = global.E4;
 
 let errors = 0;
 const bad = (m) => { errors++; console.log("✗", m); };
 
 const seen = new Set();
+const checkFig = (f, label) => {
+  if (!f || !f.svg) return bad(`${label}: figure vide`);
+  if (!/^<svg [^>]*viewBox="0 0 [\d.]+ [\d.]+"/.test(f.svg) || !f.svg.endsWith("</svg>")) bad(`${label}: svg mal formé`);
+  if (/undefined|NaN|Infinity|\[object/.test(f.svg)) bad(`${label}: valeur invalide dans la figure`);
+  const open = (f.svg.match(/<(rect|text|line|circle|polyline|polygon|path|ellipse|g|defs|marker)\b/g) || []).length;
+  if (open < 3) bad(`${label}: figure quasi vide`);
+};
 const validate = (q, label) => {
+  const f = E4.figFor(q);
+  if (f) checkFig(f, label + " (figure)");
   if (!E4.TOPIC[q.topic]) bad(`${label}: thème inconnu ${q.topic}`);
   if (!["qcm", "num", "txt", "order"].includes(q.type)) bad(`${label}: type ${q.type}`);
   if (!q.q || !q.expl) bad(`${label}: énoncé ou explication manquant`);
@@ -63,6 +72,9 @@ E4.QUESTIONS.forEach((q) => (per[q.topic] = (per[q.topic] || 0) + 1));
 E4.GENERATORS.forEach((gn) => (per[gn.topic] = (per[gn.topic] || 0) + 1));
 console.log("cartes par thème :", E4.TOPICS.map((t) => `${t.id}:${per[t.id] || 0}`).join("  "));
 E4.TOPICS.forEach((t) => { if ((per[t.id] || 0) < 4) bad(`thème ${t.id}: moins de 4 cartes`); });
+Object.keys(E4.FIGMAP).forEach((id) => { if (!E4.QUESTIONS.some((q) => q.id === id)) bad(`FIGMAP : question ${id} inconnue`); });
+let nfig = E4.QUESTIONS.filter((q) => E4.FIGMAP[q.id]).length;
+console.log(`${nfig} questions fixes avec figure`);
 console.log(`${E4.QUESTIONS.length} questions fixes · ${E4.GENERATORS.length} générateurs · ${E4.cardIds().length} cartes`);
 
 // session simulée

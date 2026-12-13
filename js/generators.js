@@ -69,10 +69,10 @@
   /* ── Cisco ── */
   gen("vlan", "cisco", () => {
     const id = pick([10, 20, 30, 40, 50, 60, 99]), name = pick(["Stands", "Technique", "Invites", "Camera", "Caisses"]), port = ri(1, 24);
-    const v = ri(0, 2);
-    if (v === 0) return { type: "txt", q: `🖧 Mode configuration globale : crée le VLAN ${id}.`, sample: `vlan ${id}`, accept: [`vlan ${id}`], expl: `vlan ${id} (puis name ${name} si besoin).` };
-    if (v === 1) return { type: "txt", q: `Sur l'interface fa0/${port} déjà en mode access, affecte-la au VLAN ${id}.`, sample: `switchport access vlan ${id}`, accept: [`switchport access vlan ${id}`], expl: `switchport access vlan ${id}.` };
-    return { type: "txt", q: `Dans la configuration du VLAN ${id}, donne-lui le nom « ${name} ».`, sample: `name ${name}`, accept: [`name ${name.toLowerCase()}`], expl: `name ${name}.` };
+    const v = ri(0, 2), fig = E4.F.cisco({ vlan: id, name, port });
+    if (v === 0) return { fig, type: "txt", q: `🖧 Mode configuration globale : crée le VLAN ${id}.`, sample: `vlan ${id}`, accept: [`vlan ${id}`], expl: `vlan ${id} (puis name ${name} si besoin).` };
+    if (v === 1) return { fig, type: "txt", q: `Sur l'interface fa0/${port} déjà en mode access, affecte-la au VLAN ${id}.`, sample: `switchport access vlan ${id}`, accept: [`switchport access vlan ${id}`], expl: `switchport access vlan ${id}.` };
+    return { fig, type: "txt", q: `Dans la configuration du VLAN ${id}, donne-lui le nom « ${name} ».`, sample: `name ${name}`, accept: [`name ${name.toLowerCase()}`], expl: `name ${name}.` };
   });
 
   /* ── Cron ── */
@@ -89,7 +89,7 @@
       const L = pick([4, 5, 6, 7, 8, 9]), l = pick([1.5, 2, 2.5, 3]), U = 2 * (L + l);
       if ([6, 10, 20].includes(U)) continue;
       const N = U < 6 ? 5 : U < 10 ? 4 : U < 20 ? 3 : 2, ind = U * (N * N + N);
-      return { type: "num", q: `🌀 Boucle au sol de ${fr(L)} m × ${fr(l)} m. Nombre de spires : 3–6 m → 5 · 6–10 m → 4 · 10–20 m → 3 · 20–25 m → 2. Calcule l'inductance L = U(N² + N) en µH.`, answer: ind, unit: "µH", expl: `U = 2 × (${fr(L)} + ${fr(l)}) = ${fr(U)} m → N = ${N} ; L = ${fr(U)} × (${N * N} + ${N}) = ${fr(ind)} µH ${ind >= 80 && ind <= 300 ? "∈ [80 ; 300] ✔" : "hors plage 80–300 µH"}.`, hint: "Calcule d'abord le périmètre U, puis lis N dans le tableau.", tol: 0.01 };
+      return { fig: E4.F.loop(L, l), type: "num", q: `🌀 Boucle au sol (voir le schéma). Nombre de spires : 3–6 m → 5 · 6–10 m → 4 · 10–20 m → 3 · 20–25 m → 2. Calcule l'inductance L = U(N² + N) en µH.`, answer: ind, unit: "µH", expl: `U = 2 × (${fr(L)} + ${fr(l)}) = ${fr(U)} m → N = ${N} ; L = ${fr(U)} × (${N * N} + ${N}) = ${fr(ind)} µH ${ind >= 80 && ind <= 300 ? "∈ [80 ; 300] ✔" : "hors plage 80–300 µH"}.`, hint: "Calcule d'abord le périmètre U, puis lis N dans le tableau.", tol: 0.01 };
     }
   });
   gen("lcfreq", "boucle", () => {
@@ -98,7 +98,7 @@
   });
   gen("period", "boucle", () => {
     const k = pick([2, 4, 5, 8]), cal = pick([100, 200, 500]), T = k * cal;
-    return { type: "num", q: `Oscillogramme : une période occupe ${k} divisions, base de temps ${cal} µs/div. Quelle est la fréquence ? (en Hz)`, answer: Math.round(1e6 / T), unit: "Hz", tol: 0.01, expl: `T = ${k} × ${cal} µs = ${T} µs ; f = 1 / T = ${Math.round(1e6 / T)} Hz.`, hint: "f = 1 / T avec T en secondes." };
+    return { fig: E4.F.scopePeriod(k, cal), type: "num", q: `Sur l'oscillogramme, mesure la période (entre deux sommets consécutifs) puis calcule la fréquence du signal. (en Hz)`, answer: Math.round(1e6 / T), unit: "Hz", tol: 0.01, expl: `T = ${k} × ${cal} µs = ${T} µs ; f = 1 / T = ${Math.round(1e6 / T)} Hz.`, hint: "f = 1 / T avec T en secondes." };
   });
 
   /* ── RS485 ── */
@@ -113,8 +113,8 @@
 
   /* ── Réflectométrie ── */
   gen("refl", "reflecto", () => {
-    const dt = pick([100, 200, 250, 300, 400, 500, 600]), d = (2e8 * dt * 1e-9) / 2;
-    return { type: "num", q: `📡 Câble testé par réflectométrie, v = 2·10⁸ m/s. L'écho revient ${dt} ns après l'impulsion. À quelle distance est le défaut ?`, answer: d, unit: "m", tol: 0.01, expl: `d = v × Δt / 2 = 2·10⁸ × ${dt}·10⁻⁹ / 2 = ${d} m.`, hint: "N'oublie pas le ÷ 2 (aller-retour)." };
+    const tb = pick([50, 100, 200]), div = ri(2, 6), dt = tb * div, d = (2e8 * dt * 1e-9) / 2, sign = Math.random() < 0.5 ? 1 : -1;
+    return { fig: E4.F.scopeEcho(div, sign, tb + " ns/div"), type: "num", q: `📡 Câble testé par réflectométrie, v = 2·10⁸ m/s. Lis sur l'oscillogramme le délai entre l'impulsion et l'écho, puis calcule la distance au défaut.`, answer: d, unit: "m", tol: 0.01, expl: `Δt = ${div} div × ${tb} ns = ${dt} ns ; d = v × Δt / 2 = 2·10⁸ × ${dt}·10⁻⁹ / 2 = ${d} m. (Écho de ${sign > 0 ? "même signe : circuit ouvert" : "signe opposé : court-circuit"}.)`, hint: "N'oublie pas le ÷ 2 (aller-retour)." };
   });
 
   /* ── Décibels ── */
@@ -132,7 +132,7 @@
   });
   gen("linkbudget", "decibels", () => {
     const Pe = ri(10, 20), Ge = ri(0, 5), Gr = ri(0, 5), fsl = r2(ri(900, 1200) / 10), pr = r2(Pe + Ge + Gr - fsl);
-    return { type: "num", q: `Liaison radio : Pe = ${Pe} dBm, Ge = ${Ge} dBi, Gr = ${Gr} dBi, atténuation = ${fr(fsl)} dB. Calcule la puissance reçue Pr.`, answer: pr, unit: "dBm", tolAbs: 0.3, expl: `Pr = ${Pe} + ${Ge} + ${Gr} − ${fr(fsl)} = ${fr(pr)} dBm.`, hint: "Pr = Pe + Ge + Gr − FSL" };
+    return { fig: E4.F.link({ Pe, Ge, Gr, fsl, d: "liaison radio" }), type: "num", q: `Liaison radio (voir le schéma) : calcule la puissance reçue Pr.`, answer: pr, unit: "dBm", tolAbs: 0.3, expl: `Pr = ${Pe} + ${Ge} + ${Gr} − ${fr(fsl)} = ${fr(pr)} dBm.`, hint: "Pr = Pe + Ge + Gr − FSL" };
   });
   gen("pire", "decibels", () => {
     const P = ri(12, 26);
@@ -146,7 +146,7 @@
   });
   gen("flow", "debitmetre", () => {
     const dT = pick([10, 20, 25, 40, 50]), f = 1000 / dT;
-    return { type: "num", q: `Deux impulsions consécutives sont séparées de ${dT} ms (2,5 cm³ par impulsion). Quel est le débit en cm³/s ?`, answer: f * 2.5, unit: "cm³/s", tol: 0.01, expl: `f = 1 / ${dT / 1000} = ${f} Hz ; Q = ${f} × 2,5 = ${f * 2.5} cm³/s.`, hint: "f = 1 / ΔT puis Q = f × 2,5" };
+    return { fig: E4.F.scopePulses(dT / 10, "10 ms/div"), type: "num", q: `Débitmètre (2,5 cm³ par impulsion) : lis l'intervalle entre deux impulsions sur l'oscillogramme. Quel est le débit en cm³/s ?`, answer: f * 2.5, unit: "cm³/s", tol: 0.01, expl: `ΔT = ${dT / 10} div × 10 ms = ${dT} ms ; f = 1 / ${dT / 1000} = ${f} Hz ; Q = ${f} × 2,5 = ${f * 2.5} cm³/s.`, hint: "f = 1 / ΔT puis Q = f × 2,5" };
   });
   gen("lph", "debitmetre", () => {
     const q = pick([50, 100, 125, 200, 250]);
@@ -156,7 +156,7 @@
   /* ── Mesure ── */
   gen("bridge", "mesure", () => {
     const E = pick([3.3, 5, 10]), k = ri(1, 4), R0 = pick([120, 350]), dR = (R0 * 0.001 * k), dU = E * dR / R0 * 1000;
-    return { type: "num", q: `⚖️ Pont de jauges : E = ${fr(E)} V, R0 = ${R0} Ω, ΔR = ${fr(r2(dR))} Ω. Calcule ΔU = E·ΔR/R0 en mV.`, answer: r2(dU), unit: "mV", tol: 0.01, expl: `ΔU = ${fr(E)} × ${fr(r2(dR))} / ${R0} = ${fr(r2(dU))} mV.` };
+    return { fig: E4.F.bridge({ E: fr(E), R0, dR: r2(dR) }), type: "num", q: `⚖️ Pont de jauges (voir le schéma) : calcule ΔU = E·ΔR/R0 en mV.`, answer: r2(dU), unit: "mV", tol: 0.01, expl: `ΔU = ${fr(E)} × ${fr(r2(dR))} / ${R0} = ${fr(r2(dU))} mV.` };
   });
   gen("quantum", "mesure", () => {
     const n = pick([8, 10, 12, 16]), U = pick([3.3, 5]), q = (U / Math.pow(2, n)) * 1000;
@@ -168,6 +168,12 @@
   });
 
   /* ── NFC ── */
+  gen("millerread", "nfc", () => {
+    const bits = [1]; for (let i = 0; i < 5; i++) bits.push(ri(0, 1));
+    const ans = bits.join("");
+    let prev = 1; const why = bits.map((b, i) => { const r = b === 1 ? "pause au milieu" : prev === 1 ? "aucune pause (0 après 1)" : "pause au début (0 après 0)"; prev = b; return `b${i} = ${b} : ${r}`; }).join(" · ");
+    return { fig: E4.F.miller(bits, "Relevé d'une transmission vers un tag (b0 en premier). « 1 » = pause au milieu du bit ; « 0 » = pause au début si le bit précédent était « 0 », aucune pause s'il était « 1 »."), type: "txt", q: `📲 Lis le relevé (codage Miller) : quelle suite de 6 bits est transmise ? (b0 → b5, sans espaces)`, sample: ans, accept: [ans, bits.join(" ")], expl: why + ".", hint: "Un creux = une pause. Pause au milieu = 1." };
+  });
   gen("nfcrate", "nfc", () => {
     const tb = pick([9.4, 10, 8, 12.5]);
     return { type: "num", q: `📲 Un bit NFC dure TB = ${fr(tb)} µs. Quel est le débit en kbit/s ?`, answer: r2(1000 / tb), unit: "kbit/s", tol: 0.02, expl: `D = 1 / TB = 1 / ${fr(tb)} µs ≈ ${fr(r2(1000 / tb))} kbit/s.`, hint: "D = 1 / TB" };

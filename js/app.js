@@ -202,6 +202,11 @@
     return `<div class="runbar"><button class="x" data-act="quit" aria-label="Quitter">✕</button>${stepsBar()}${run.mode === "exam" ? `<span class="combo" id="timer">20:00</span>` : `<span class="combo">${run.combo >= 2 ? "🔥×" + run.combo : ""}</span>`}</div>`;
   }
 
+  function figHtml(q) {
+    const f = E4.figFor(q);
+    return f ? `<figure class="fig">${f.svg}${f.cap ? `<figcaption>${esc(f.cap)}</figcaption>` : ""}</figure>` : "";
+  }
+
   function render() {
     const q = run.q, t = E4.TOPIC[q.topic];
     if (run.phase === "intro") {
@@ -225,7 +230,7 @@
     const hintTxt = q.hint || (t.lesson.formulas[0] ? t.lesson.formulas[0].f : t.lesson.points[0]);
     app.innerHTML = `${runBar()}<div class="qcard" id="qcard">
       <div class="qmeta"><span class="chip">${t.emoji} ${esc(t.nom)}</span>${src}${q.gen ? '<span class="chip">🎲 valeurs aléatoires</span>' : ""}</div>
-      <div class="qtext">${esc(q.q)}</div>${body}
+      <div class="qtext">${esc(q.q)}</div>${figHtml(q)}${body}
       ${run.hint ? `<div class="hintbox">💡 ${esc(hintTxt)}</div>` : ""}
       <div class="btns two" style="margin-top:16px">${run.mode === "exam" ? '<span></span>' : `<button class="btn sec" data-act="hint" ${run.hint ? "disabled" : ""}>💡 Indice</button>`}<button class="btn" data-act="submit">Valider</button></div>
     </div>`;

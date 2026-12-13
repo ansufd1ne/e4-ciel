@@ -1,5 +1,5 @@
-const CACHE = "e4ciel-v1";
-const FILES = ["./", "index.html", "css/style.css", "js/data-topics.js", "js/data-questions.js", "js/generators.js", "js/engine.js", "js/app.js", "icon.svg", "manifest.webmanifest"];
+const CACHE = "e4ciel-v2";
+const FILES = ["./", "index.html", "css/style.css", "js/data-topics.js", "js/figures.js", "js/data-questions.js", "js/generators.js", "js/engine.js", "js/app.js", "icon.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

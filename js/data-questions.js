@@ -20,11 +20,11 @@
   qcm("methode", "m7", "« Déterminer / mesurer » sur un oscillogramme, comment répondre ?", "Nombre de divisions × calibre, avec la méthode écrite", ["Lire la valeur du calibre seulement", "Estimer au hasard", "Donner uniquement l'unité"], "Lecture graphique : divisions × base de temps (ou calibre vertical).");
 
   /* ───────── 2 · UML ───────── */
-  qcm("uml", "u1", "🎟️ Dans « Payer par bracelet », la vérification du solde est TOUJOURS faite. Quelle relation ?", "«include»", ["«extend»", "Héritage", "Association"], "Obligatoire = include.");
-  qcm("uml", "u2", "🎟️ « Recevoir un reçu par mail » est facultatif. Quelle relation avec « Payer » ?", "«extend»", ["«include»", "Composition", "Dépendance"], "Optionnel ou conditionnel = extend.");
+  qcm("uml", "u1", "🎟️ Sur le diagramme, la vérification du solde est TOUJOURS faite lors d'un paiement. Quelle relation remplace le « ? »", "«include»", ["«extend»", "Héritage", "Association"], "Obligatoire = include.");
+  qcm("uml", "u2", "🎟️ Sur le diagramme, « Recevoir un reçu par mail » est facultatif. Quelle relation remplace le « ? »", "«extend»", ["«include»", "Composition", "Dépendance"], "Optionnel ou conditionnel = extend.");
   qcm("uml", "u3", "Dans un diagramme de classes, quel symbole désigne un attribut PRIVÉ ?", "− (moins)", ["+ (plus)", "# (dièse)", "~ (tilde)"], "+ public, − privé, # protégé.");
-  qcm("uml", "u4", "Classe Ihm liée à Cycle. Cycle a la méthode « +demandeDcy() ». Ihm peut-elle l'appeler ?", "Oui : il y a un lien Ihm → Cycle et la méthode est publique", ["Non : toutes les méthodes sont privées", "Non : il faut hériter", "Oui, même sans lien"], "Deux conditions : un lien entre les classes ET une méthode publique.", { src: "2026" });
-  qcm("uml", "u5", "Ihm n'est PAS liée à CompteurImpulsion, qui contient « −compteur ». Ihm peut-elle lire compteur ?", "Non : attribut privé et aucun lien entre les classes", ["Oui : il suffit de connaître son nom", "Oui : dans le même projet", "Oui, si la classe est publique"], "Un attribut privé (−) n'est jamais accessible de l'extérieur.", { src: "2026" });
+  qcm("uml", "u4", "D'après le diagramme de classes, Ihm est liée à Cycle. Cycle a la méthode « +demandeDcy() ». Ihm peut-elle l'appeler ?", "Oui : il y a un lien Ihm → Cycle et la méthode est publique", ["Non : toutes les méthodes sont privées", "Non : il faut hériter", "Oui, même sans lien"], "Deux conditions : un lien entre les classes ET une méthode publique.", { src: "2026" });
+  qcm("uml", "u5", "D'après le diagramme, Ihm n'est PAS liée à CompteurImpulsion, qui contient « −compteur ». Ihm peut-elle lire compteur ?", "Non : attribut privé et aucun lien entre les classes", ["Oui : il suffit de connaître son nom", "Oui : dans le même projet", "Oui, si la classe est publique"], "Un attribut privé (−) n'est jamais accessible de l'extérieur.", { src: "2026" });
   qcm("uml", "u6", "Qui est un acteur SECONDAIRE dans un cas d'utilisation ?", "Le serveur de paiement (sollicité par le système)", ["Le festivalier qui déclenche le cas", "L'usager du parking", "Le gestionnaire qui lance la supervision"], "Acteur secondaire : sollicité par le système (serveur, BDD, banque, capteur). On le place à droite.");
   qcm("uml", "u7", "Dans un diagramme de séquence, que représente une flèche en pointillés ?", "Un retour", ["Un appel de méthode", "Un héritage", "Une exigence"], "Flèche pleine = appel, pointillée = retour. Les lignes de vie sont verticales, le temps descend.");
   qcm("uml", "u8", "Losange plein ◆ entre deux classes : que signifie-t-il ?", "Composition : la partie n'existe pas sans le tout", ["Héritage", "Simple association facultative", "Instanciation"], "Composition ◆ : la classe composée n'existe pas sans le tout.");
@@ -40,7 +40,7 @@
   txt("trames", "t4", "Convertis 0xB4 en binaire (8 bits).", "1011 0100", { accept: ["10110100", "1011 0100"] }, "B = 1011, 4 = 0100 → 1011 0100.", { hint: "Un chiffre hexa = 4 bits" });
   qcm("trames", "t5", "Pourquoi tous les afficheurs reçoivent-ils la trame mais un seul réagit ?", "Bus partagé : seul celui dont l'adresse correspond exécute la commande", ["Chaque afficheur a sa propre ligne", "Les autres sont éteints", "La trame est chiffrée"], "Format : Adresse / Commande / Donnée. L'adresse désigne l'afficheur concerné.", { src: "2025" });
   qcm("trames", "t6", "Quel est le code ASCII hexadécimal de la lettre « a » minuscule ?", "0x61", ["0x41", "0x31", "0x7A"], "« A »…« Z » = 0x41…0x5A, « a »…« z » = 0x61…0x7A.");
-  qcm("trames", "t7", "Comment lire une matrice de pixels qui doit afficher un mot (ex. C-O-M-P-L-E-T) ?", "Chaque 1 = LED allumée ; lire par blocs d'environ 5 colonnes, lettre après lettre", ["Lire colonne par colonne en partant du bas", "Compter les 0 uniquement", "Convertir en décimal"], "Chaque 1 = une LED allumée. Les lettres font environ 5 colonnes de large.", { src: "2025" });
+  qcm("trames", "t7", "Voici le début d'une matrice de pixels (1 = LED allumée). Quelles sont les deux premières lettres du mot ?", "C puis O", ["O puis C", "E puis D", "L puis O"], "Chaque 1 = une LED allumée ; les lettres font environ 5 colonnes de large, séparées par une colonne vide. Ici : C (5 colonnes) puis O.", { src: "2025" });
 
   /* ───────── 4 · OSI / REST / TLS ───────── */
   ord("osi", "o1", "🌐 Range ces protocoles de la couche la plus BASSE à la plus HAUTE.", ["Ethernet", "IP", "TCP", "HTTP"], "Ethernet (2 Liaison) → IP (3 Réseau) → TCP (4 Transport) → HTTP (7 Application).");
@@ -76,13 +76,13 @@
   qcm("cyber", "c8", "Le serveur est saturé de requêtes : quelle menace et quelle parade ?", "Déni de service : pare-feu, filtrage", ["Ransomware : sauvegardes", "Hameçonnage : sensibilisation", "Injection SQL : requêtes préparées"], "Déni de service = saturation du serveur.");
 
   /* ───────── 7 · Architecture ───────── */
-  qcm("archi", "a1", "🛡️ Pare-feu ASA : quel est le niveau de la zone DMZ ?", "50 (entre inside 100 et outside 0)", ["100", "0", "10"], "inside 100 · DMZ 50 · outside 0. Haut → bas : autorisé. Bas → haut : bloqué sauf règle.", { src: "2026" });
+  qcm("archi", "a1", "🛡️ Sur le schéma du pare-feu ASA, inside = 100 et outside = 0. Quel est le niveau de la zone DMZ ?", "50 (entre inside 100 et outside 0)", ["100", "0", "10"], "inside 100 · DMZ 50 · outside 0. Haut → bas : autorisé. Bas → haut : bloqué sauf règle.", { src: "2026" });
   qcm("archi", "a2", "Où placer un serveur API accessible depuis Internet ?", "Dans la DMZ", ["Dans le réseau interne (inside) sans filtrage", "Directement sur outside", "Sur le poste du technicien"], "DMZ : serveurs exposés isolés du LAN interne.");
-  qcm("archi", "a3", "Le plan indique 185 m entre le bâtiment PGR et l'AP2. Quelle liaison est possible ?", "Fibre (multimode jusqu'à 300 m ou monomode)", ["RJ45 (100 m max)", "Wi-Fi (100 m max)", "Aucune"], "Seules les fibres dépassent 185 m. ⚠ distance mesurée avec l'échelle, à ± 10 m près : la conclusion ne change pas.", { src: "2026" });
+  qcm("archi", "a3", "Sur le plan, la liaison entre le bâtiment PGR et l'AP2 fait environ 185 m. Quelle liaison est possible ?", "Fibre (multimode jusqu'à 300 m ou monomode)", ["RJ45 (100 m max)", "Wi-Fi (100 m max)", "Aucune"], "Seules les fibres dépassent 185 m. ⚠ distance mesurée avec l'échelle, à ± 10 m près : la conclusion ne change pas.", { src: "2026" });
   qcm("archi", "a4", "Quelle est la distance maximale d'un câble RJ45 ?", "100 m", ["30 m", "300 m", "plusieurs km"], "RJ45 : 100 m. Fibre multimode : 300 m. Monomode : plusieurs km.");
   qcm("archi", "a5", "Un trunk sert à…", "Transporter plusieurs VLAN sur un même lien", ["Isoler un seul poste", "Amplifier le Wi-Fi", "Chiffrer les données"], "VLAN = réseau séparé logiquement. Trunk = plusieurs VLAN sur un lien.");
   qcm("archi", "a6", "Pourquoi ne pas exposer la base de données directement à Internet ?", "Elle doit rester inaccessible de l'extérieur : seule l'API la contacte", ["Elle serait plus lente", "Elle coûte plus cher", "Les VLAN l'interdisent"], "API dans la DMZ ; BDD dans le réseau interne (ou DMZ séparée).");
-  num("archi", "a7", "Sur un plan, 100 m = 116 px. Une liaison mesure 215 px. Quelle est sa longueur réelle (en m, arrondie au mètre) ?", 185, "m", "215 ÷ 116 × 100 ≈ 185 m.", { tolAbs: 3, src: "2026" });
+  num("archi", "a7", "Sur le plan, la barre d'échelle de 100 m mesure 116 px et la liaison PGR–AP2 mesure 215 px. Quelle est la longueur réelle de la liaison (en m, arrondie au mètre) ?", 185, "m", "215 ÷ 116 × 100 ≈ 185 m.", { tolAbs: 3, src: "2026" });
 
   /* ───────── 8 · IPv4 ───────── */
   num("ipv4", "i1", "Combien d'hôtes utilisables dans un réseau /26 ?", 62, "hôtes", "h = 32 − 26 = 6 → 2⁶ − 2 = 62.");
@@ -156,13 +156,13 @@
   num("rs485", "p1", "Calcule la durée d'un bit à 9600 bauds (en µs, arrondi).", 104, "µs", "Tbit = 1 / 9600 ≈ 104 µs.", { tolAbs: 1 });
   qcm("rs485", "p2", "Pourquoi une liaison différentielle résiste-t-elle mieux au bruit ?", "Le bruit s'ajoute pareil sur A et B : la différence VA − VB l'annule", ["Elle est plus rapide", "Elle utilise plus de tension", "Elle est chiffrée"], "uAB = VA − VB.");
   qcm("rs485", "p3", "Quelle plage valide 9600 bauds à ± 5 % ?", "de 9120 à 10 080 bit/s", ["de 9000 à 10 000 bit/s", "de 9500 à 9700 bit/s", "de 8600 à 10 600 bit/s"], "9600 × 0,95 = 9120 ; 9600 × 1,05 = 10 080.");
-  num("rs485", "p4", "Trame de 4 octets (8 bits + start + stop) mesurée à 4,2 ms. Débit en bit/s ?", 9524, "bit/s", "Nt = 4 × 10 = 40 bits ; D = 40 / 4,2·10⁻³ ≈ 9524 bit/s → dans la plage ✔.", { tol: 0.01 });
+  num("rs485", "p4", "Mesure la durée de la trame sur l'oscillogramme (4 octets de 8 bits + start + stop). Quel est le débit en bit/s ?", 9524, "bit/s", "Durée ≈ 8,4 div × 0,5 ms = 4,2 ms ; Nt = 4 × 10 = 40 bits ; D = 40 / 4,2·10⁻³ ≈ 9524 bit/s → dans la plage ✔.", { tol: 0.03, hint: "durée = nombre de divisions × base de temps" });
 
   /* ───────── 16 · Réflectométrie ───────── */
-  qcm("reflecto", "q1", "📡 L'écho a le MÊME signe que l'impulsion. Que penser du câble ?", "Circuit ouvert (ρ = +1)", ["Court-circuit", "Ligne adaptée", "Câble neuf"], "Même signe → circuit ouvert. Signe opposé → court-circuit. Pas d'écho → adaptée.", { src: "2025" });
+  qcm("reflecto", "q1", "📡 Observe l'écho sur l'oscillogramme : que penser du câble ?", "Circuit ouvert (ρ = +1)", ["Court-circuit", "Ligne adaptée", "Câble neuf"], "Même signe → circuit ouvert. Signe opposé → court-circuit. Pas d'écho → adaptée.", { src: "2025" });
   qcm("reflecto", "q2", "Quel écho avec un court-circuit ?", "Un écho de signe opposé", ["Un écho de même signe", "Aucun écho", "Un écho double"], "ρ = −1.");
   qcm("reflecto", "q3", "Quel écho avec une ligne bien adaptée ?", "Aucun écho", ["Un écho positif", "Un écho négatif", "Un écho double"], "ρ = 0.");
-  num("reflecto", "q4", "Δt = 500 ns, v = 2·10⁸ m/s. Distance au défaut ?", 50, "m", "d = v × Δt / 2 = 2·10⁸ × 500·10⁻⁹ / 2 = 50 m.");
+  num("reflecto", "q4", "Lis Δt (entre l'impulsion et l'écho) sur l'oscillogramme. Avec v = 2·10⁸ m/s, quelle est la distance au défaut ?", 50, "m", "d = v × Δt / 2 = 2·10⁸ × 500·10⁻⁹ / 2 = 50 m.");
   qcm("reflecto", "q5", "Pourquoi diviser par 2 en réflectométrie ?", "L'onde fait un aller-retour", ["La vitesse est divisée", "On mesure deux câbles", "C'est une convention"], "Δt correspond à 2 fois la distance.");
 
   /* ───────── 17 · Décibels ───────── */
@@ -177,13 +177,13 @@
 
   /* ───────── 18 · Débitmètre ───────── */
   num("debitmetre", "e1", "🍺 Un verre de 40 cL, 2,5 cm³ par impulsion. Combien d'impulsions ?", 160, "impulsions", "40 cL = 400 cm³ ; 400 ÷ 2,5 = 160.", { src: "2026" });
-  num("debitmetre", "e2", "20 ms entre deux impulsions. Quelle fréquence ?", 50, "Hz", "f = 1 / 0,020 = 50 Hz.");
+  num("debitmetre", "e2", "Lis l'intervalle entre deux impulsions sur l'oscillogramme. Quelle est leur fréquence ?", 50, "Hz", "f = 1 / 0,020 = 50 Hz.");
   num("debitmetre", "e3", "f = 50 Hz et 2,5 cm³ par impulsion. Débit en cm³/s ?", 125, "cm³/s", "Q = 50 × 2,5 = 125 cm³/s.");
   num("debitmetre", "e4", "125 cm³/s en L/h ?", 450, "L/h", "125 × 3600 / 1000 = 450 L/h.");
   num("debitmetre", "e5", "À 125 cm³/s, combien de secondes pour remplir 40 cL ?", 3.2, "s", "400 ÷ 125 = 3,2 s.", { tol: 0.02 });
 
   /* ───────── 19 · Pont / CAN ───────── */
-  num("mesure", "f1", "⚖️ Pont : E = 5 V, ΔR = 0,35 Ω, R0 = 350 Ω. Calcule ΔU en mV.", 5, "mV", "ΔU = 5 × 0,35 / 350 = 5 mV.");
+  num("mesure", "f1", "⚖️ Sur le schéma du pont, calcule ΔU = E × ΔR / R0 en mV.", 5, "mV", "ΔU = 5 × 0,35 / 350 = 5 mV.");
   num("mesure", "f2", "ΔU = 5 mV amplifié par un gain de 100. Tension en sortie (V) ?", 0.5, "V", "5 mV × 100 = 0,5 V.");
   num("mesure", "f3", "CAN 12 bits, pleine échelle 3,3 V. Quantum en mV ?", 0.806, "mV", "q = 3,3 / 2¹² = 3,3 / 4096 ≈ 0,806 mV.", { tol: 0.01 });
   num("mesure", "f4", "Même CAN : valeur numérique pour 1,65 V ?", 2048, "", "N = 1,65 / q = 2048 (la moitié de 4096).");
@@ -198,6 +198,9 @@
   qcm("nfc", "n5", "Codage Miller : à quoi ressemble un « 1 » ?", "Une pause au milieu du bit", ["Une pause au début", "Aucune pause", "Deux pauses"], "« 0 » après 0 : pause au début · « 0 » après 1 : aucune pause.");
   qcm("nfc", "n6", "Miller : un « 0 » qui suit un « 1 ».", "Aucune pause", ["Pause au milieu", "Pause au début", "Deux pauses"], "« 0 » après 1 : aucune pause.");
   qcm("nfc", "n7", "Miller : un « 0 » qui suit un « 0 ».", "Pause au début du bit", ["Pause au milieu", "Aucune pause", "Pause à la fin"], "« 0 » après 0 : pause au début.");
+
+  qcm("nfc", "n8", "Lis le relevé : quelle suite de bits (b0 → b5) est transmise ?", "100110", ["101100", "011001", "110010"], "b0 : pause au milieu → 1 · b1 : aucune pause, il suit un 1 → 0 · b2 : pause au début, il suit un 0 → 0 · b3 et b4 : pause au milieu → 1 1 · b5 : aucune pause après un 1 → 0.");
+  qcm("nfc", "n9", "Sur le spectre, quelle est la fréquence de la raie principale ?", "13,56 MHz", ["13,0 MHz", "13,5 MHz", "14,0 MHz"], "Centre 13,5 MHz ; la raie est à 0,6 division de plus, 1 division = 100 kHz : 13,5 + 0,06 = 13,56 MHz.");
 
   /* ───────── 21 · Pièges ───────── */
   num("pieges", "z1", "⚠️ Convertis 33 cL en cm³.", 330, "cm³", "× 10.");

@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Planche des figures</title>
+<style>body{font:14px system-ui;background:#ddd;margin:0;padding:10px}.c{background:#fff;margin:8px 0;padding:8px;border-radius:8px;max-width:680px}.c b{display:block;margin-bottom:4px}svg{width:100%;height:auto}</style>
+<body><script src="../js/figures.js"></script><script>
+const F=E4.F, items=Object.keys(E4.FIGMAP).map(k=>[k,E4.FIGMAP[k]]);
+items.push(["scopePeriod",()=>F.scopePeriod(4,200)],["scopeEcho-",()=>F.scopeEcho(3,-1,"100 ns/div")],["miller",()=>F.miller([1,0,1,1,0,0],"x")]);
+const seen=new Set();
+items.forEach(([k,mk])=>{const f=mk(); if(seen.has(f.svg))return; seen.add(f.svg); const d=document.createElement('div'); d.className='c'; d.innerHTML='<b>'+k+'</b>'+f.svg+'<small>'+(f.cap||'')+'</small>'; document.body.appendChild(d);});
+</script>
